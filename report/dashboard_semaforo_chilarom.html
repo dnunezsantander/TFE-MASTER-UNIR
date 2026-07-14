@@ -1,0 +1,2298 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Operaciones - Chilarom S.A.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .header-chilarom { background-color: #1a237e; color: white; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .badge-custom { font-size: 0.9em; padding: 8px 12px; font-weight: bold; }
+        table { box-shadow: 0 4px 8px rgba(0,0,0,0.1); background-color: white; }
+    </style>
+</head>
+<body class="container py-4">
+    <div class="header-chilarom text-center">
+        <h2>🏭 Monitor Predictivo de Lead Time (SLA) - Chilarom S.A.</h2>
+        <p class="mb-0">Actualizado: 02/07/2026 20:15:46</p>
+        <p class="mb-0"><small>Modelo Predictivo: Stacking Ensemble Regressor</small></p>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Top 150 Órdenes de Producción Críticas</h5>
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>OP - Secuencia</th>
+                            <th>Componente</th>
+                            <th>Cant. Pedida</th>
+                            <th>Fecha Pedido</th>
+                            <th>Fecha Compromiso</th>
+                            <th>Fecha Proyectada AI</th>
+                            <th>Desviación (Días)</th>
+                            <th>Estado (Semáforo)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td><strong>234201</strong></td>
+                            <td>901799020071</td>
+                            <td>20,000</td>
+                            <td>17/06/2025</td>
+                            <td><strong>30/06/2025</strong></td>
+                            <td><strong>27/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">89</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>228001</strong></td>
+                            <td>901774040230</td>
+                            <td>24,200</td>
+                            <td>19/05/2025</td>
+                            <td><strong>03/06/2025</strong></td>
+                            <td><strong>15/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">73</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>238501</strong></td>
+                            <td>901122000230</td>
+                            <td>20,000</td>
+                            <td>14/07/2025</td>
+                            <td><strong>30/07/2025</strong></td>
+                            <td><strong>29/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">61</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>234501</strong></td>
+                            <td>901774040230</td>
+                            <td>4,400</td>
+                            <td>17/06/2025</td>
+                            <td><strong>14/08/2025</strong></td>
+                            <td><strong>13/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">60</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>250501</strong></td>
+                            <td>901744010020</td>
+                            <td>10,500</td>
+                            <td>17/09/2025</td>
+                            <td><strong>15/10/2025</strong></td>
+                            <td><strong>04/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">50</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>238401</strong></td>
+                            <td>901799020071</td>
+                            <td>20,000</td>
+                            <td>14/07/2025</td>
+                            <td><strong>05/08/2025</strong></td>
+                            <td><strong>22/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">48</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>236901</strong></td>
+                            <td>1784040170</td>
+                            <td>18,060</td>
+                            <td>14/07/2025</td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td><strong>04/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">47</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>237101</strong></td>
+                            <td>901824010120</td>
+                            <td>18,060</td>
+                            <td>14/07/2025</td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td><strong>27/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">40</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>239301</strong></td>
+                            <td>901774030170</td>
+                            <td>101,200</td>
+                            <td>18/07/2025</td>
+                            <td><strong>23/09/2025</strong></td>
+                            <td><strong>01/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">39</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>257901</strong></td>
+                            <td>901823020120</td>
+                            <td>10,584</td>
+                            <td>08/10/2025</td>
+                            <td><strong>03/11/2025</strong></td>
+                            <td><strong>09/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">36</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>243901</strong></td>
+                            <td>901774030170</td>
+                            <td>101,200</td>
+                            <td>14/08/2025</td>
+                            <td><strong>15/10/2025</strong></td>
+                            <td><strong>13/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">29</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>235701</strong></td>
+                            <td>901701060121</td>
+                            <td>19,530</td>
+                            <td>30/06/2025</td>
+                            <td><strong>13/08/2025</strong></td>
+                            <td><strong>11/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">29</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229002</strong></td>
+                            <td>905901010128</td>
+                            <td>66,000</td>
+                            <td>22/05/2025</td>
+                            <td><strong>04/07/2025</strong></td>
+                            <td><strong>01/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">28</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>246302</strong></td>
+                            <td>901743020317</td>
+                            <td>10,000</td>
+                            <td>04/09/2025</td>
+                            <td><strong>12/09/2025</strong></td>
+                            <td><strong>09/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">27</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>246301</strong></td>
+                            <td>1743010317</td>
+                            <td>10,000</td>
+                            <td>04/09/2025</td>
+                            <td><strong>12/09/2025</strong></td>
+                            <td><strong>06/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">24</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>236904</strong></td>
+                            <td>906140040177</td>
+                            <td>18,060</td>
+                            <td>14/07/2025</td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td><strong>08/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">21</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>242501</strong></td>
+                            <td>901048020070</td>
+                            <td>20,400</td>
+                            <td>11/08/2025</td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td><strong>08/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">21</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>240202</strong></td>
+                            <td>901743020317</td>
+                            <td>29,500</td>
+                            <td>21/07/2025</td>
+                            <td><strong>31/07/2025</strong></td>
+                            <td><strong>20/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">20</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>227501</strong></td>
+                            <td>901774070010</td>
+                            <td>11,000</td>
+                            <td>19/05/2025</td>
+                            <td><strong>29/06/2025</strong></td>
+                            <td><strong>19/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">20</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>261601</strong></td>
+                            <td>901850010010</td>
+                            <td>1,000</td>
+                            <td>27/10/2025</td>
+                            <td><strong>28/10/2025</strong></td>
+                            <td><strong>17/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">20</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>257801</strong></td>
+                            <td>901811030071</td>
+                            <td>10,260</td>
+                            <td>07/10/2025</td>
+                            <td><strong>10/10/2025</strong></td>
+                            <td><strong>29/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">19</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>240201</strong></td>
+                            <td>1743010317</td>
+                            <td>29,500</td>
+                            <td>21/07/2025</td>
+                            <td><strong>31/07/2025</strong></td>
+                            <td><strong>19/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">19</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229001</strong></td>
+                            <td>1833010128</td>
+                            <td>66,000</td>
+                            <td>22/05/2025</td>
+                            <td><strong>04/07/2025</strong></td>
+                            <td><strong>23/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">19</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229302</strong></td>
+                            <td>906071030128</td>
+                            <td>78,000</td>
+                            <td>22/05/2025</td>
+                            <td><strong>15/07/2025</strong></td>
+                            <td><strong>02/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">18</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229102</strong></td>
+                            <td>906071030128</td>
+                            <td>66,000</td>
+                            <td>22/05/2025</td>
+                            <td><strong>04/07/2025</strong></td>
+                            <td><strong>22/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">18</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>262201</strong></td>
+                            <td>901701060121</td>
+                            <td>62,217</td>
+                            <td>05/11/2025</td>
+                            <td><strong>17/11/2025</strong></td>
+                            <td><strong>04/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">17</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>228401</strong></td>
+                            <td>901852010411</td>
+                            <td>15,120</td>
+                            <td>19/05/2025</td>
+                            <td><strong>05/09/2025</strong></td>
+                            <td><strong>22/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">17</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>257101</strong></td>
+                            <td>901774040230</td>
+                            <td>83,600</td>
+                            <td>02/10/2025</td>
+                            <td><strong>21/10/2025</strong></td>
+                            <td><strong>07/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">17</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>254801</strong></td>
+                            <td>901344040230</td>
+                            <td>60,500</td>
+                            <td>23/09/2025</td>
+                            <td><strong>23/10/2025</strong></td>
+                            <td><strong>09/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">17</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229202</strong></td>
+                            <td>905901010128</td>
+                            <td>78,000</td>
+                            <td>22/05/2025</td>
+                            <td><strong>15/07/2025</strong></td>
+                            <td><strong>01/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">17</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>265301</strong></td>
+                            <td>901774062680</td>
+                            <td>22,000</td>
+                            <td>17/11/2025</td>
+                            <td><strong>21/11/2025</strong></td>
+                            <td><strong>07/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">16</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>264401</strong></td>
+                            <td>901850010010</td>
+                            <td>11,000</td>
+                            <td>12/11/2025</td>
+                            <td><strong>13/11/2025</strong></td>
+                            <td><strong>28/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">15</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>247801</strong></td>
+                            <td>901703020121</td>
+                            <td>9,600</td>
+                            <td>08/09/2025</td>
+                            <td><strong>06/10/2025</strong></td>
+                            <td><strong>21/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">15</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>235501</strong></td>
+                            <td>901702050121</td>
+                            <td>25,200</td>
+                            <td>25/06/2025</td>
+                            <td><strong>11/08/2025</strong></td>
+                            <td><strong>26/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">15</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>246201</strong></td>
+                            <td>901701060121</td>
+                            <td>45,756</td>
+                            <td>03/09/2025</td>
+                            <td><strong>30/09/2025</strong></td>
+                            <td><strong>14/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">14</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>239901</strong></td>
+                            <td>901774062680</td>
+                            <td>15,400</td>
+                            <td>18/07/2025</td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td><strong>01/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">14</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>236401</strong></td>
+                            <td>901822010121</td>
+                            <td>10,080</td>
+                            <td>09/07/2025</td>
+                            <td><strong>21/07/2025</strong></td>
+                            <td><strong>04/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">14</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>249901</strong></td>
+                            <td>901774030170</td>
+                            <td>22,000</td>
+                            <td>17/09/2025</td>
+                            <td><strong>21/11/2025</strong></td>
+                            <td><strong>05/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">14</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>249401</strong></td>
+                            <td>901313030030</td>
+                            <td>11,400</td>
+                            <td>16/09/2025</td>
+                            <td><strong>01/10/2025</strong></td>
+                            <td><strong>15/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">14</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>256101</strong></td>
+                            <td>901344040230</td>
+                            <td>1,243,000</td>
+                            <td>30/09/2025</td>
+                            <td><strong>03/10/2025</strong></td>
+                            <td><strong>17/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">14</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>234002</strong></td>
+                            <td>906071030128</td>
+                            <td>600</td>
+                            <td>16/06/2025</td>
+                            <td><strong>17/06/2025</strong></td>
+                            <td><strong>30/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">13</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>234001</strong></td>
+                            <td>18340020120</td>
+                            <td>600</td>
+                            <td>16/06/2025</td>
+                            <td><strong>17/06/2025</strong></td>
+                            <td><strong>30/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">13</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>256201</strong></td>
+                            <td>901344050010</td>
+                            <td>1,083,500</td>
+                            <td>30/09/2025</td>
+                            <td><strong>06/10/2025</strong></td>
+                            <td><strong>19/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">13</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>243701</strong></td>
+                            <td>901701060121</td>
+                            <td>55,800</td>
+                            <td>14/08/2025</td>
+                            <td><strong>24/10/2025</strong></td>
+                            <td><strong>05/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">12</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>242301</strong></td>
+                            <td>901122000230</td>
+                            <td>20,000</td>
+                            <td>11/08/2025</td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td><strong>30/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">12</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>232801</strong></td>
+                            <td>901344040230</td>
+                            <td>660,000</td>
+                            <td>12/06/2025</td>
+                            <td><strong>01/07/2025</strong></td>
+                            <td><strong>13/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">12</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>263601</strong></td>
+                            <td>901850010010</td>
+                            <td>11,000</td>
+                            <td>10/11/2025</td>
+                            <td><strong>11/11/2025</strong></td>
+                            <td><strong>23/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">12</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>264301</strong></td>
+                            <td>918500010230</td>
+                            <td>16,500</td>
+                            <td>12/11/2025</td>
+                            <td><strong>13/11/2025</strong></td>
+                            <td><strong>24/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">11</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229301</strong></td>
+                            <td>18340020120</td>
+                            <td>78,000</td>
+                            <td>22/05/2025</td>
+                            <td><strong>15/07/2025</strong></td>
+                            <td><strong>26/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">11</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>247501</strong></td>
+                            <td>901836030071</td>
+                            <td>5,040</td>
+                            <td>05/09/2025</td>
+                            <td><strong>01/10/2025</strong></td>
+                            <td><strong>12/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">11</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>244001</strong></td>
+                            <td>901774040230</td>
+                            <td>37,400</td>
+                            <td>14/08/2025</td>
+                            <td><strong>17/10/2025</strong></td>
+                            <td><strong>27/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">10</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>230701</strong></td>
+                            <td>1027000120</td>
+                            <td>3,000</td>
+                            <td>30/05/2025</td>
+                            <td><strong>16/06/2025</strong></td>
+                            <td><strong>25/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">9</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>230704</strong></td>
+                            <td>903839010128</td>
+                            <td>3,000</td>
+                            <td>30/05/2025</td>
+                            <td><strong>16/06/2025</strong></td>
+                            <td><strong>25/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">9</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>262301</strong></td>
+                            <td>901701060121</td>
+                            <td>100,161</td>
+                            <td>05/11/2025</td>
+                            <td><strong>24/11/2025</strong></td>
+                            <td><strong>02/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">8</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>243201</strong></td>
+                            <td>901701060121</td>
+                            <td>10,044</td>
+                            <td>14/08/2025</td>
+                            <td><strong>30/09/2025</strong></td>
+                            <td><strong>08/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">8</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>241601</strong></td>
+                            <td>901344040230</td>
+                            <td>440,000</td>
+                            <td>06/08/2025</td>
+                            <td><strong>14/08/2025</strong></td>
+                            <td><strong>22/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">8</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>264101</strong></td>
+                            <td>901048020070</td>
+                            <td>20,400</td>
+                            <td>11/11/2025</td>
+                            <td><strong>17/11/2025</strong></td>
+                            <td><strong>25/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">8</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>263401</strong></td>
+                            <td>901774030170</td>
+                            <td>50,600</td>
+                            <td>10/11/2025</td>
+                            <td><strong>21/11/2025</strong></td>
+                            <td><strong>28/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">7</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>242601</strong></td>
+                            <td>900029000060</td>
+                            <td>20,000</td>
+                            <td>11/08/2025</td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td><strong>25/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">7</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>240001</strong></td>
+                            <td>901774040230</td>
+                            <td>85,800</td>
+                            <td>18/07/2025</td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td><strong>25/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">7</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>230604</strong></td>
+                            <td>900003100178</td>
+                            <td>15,000</td>
+                            <td>30/05/2025</td>
+                            <td><strong>16/06/2025</strong></td>
+                            <td><strong>22/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229101</strong></td>
+                            <td>18340020120</td>
+                            <td>66,000</td>
+                            <td>22/05/2025</td>
+                            <td><strong>04/07/2025</strong></td>
+                            <td><strong>10/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>261501</strong></td>
+                            <td>918500010230</td>
+                            <td>1,000</td>
+                            <td>27/10/2025</td>
+                            <td><strong>28/10/2025</strong></td>
+                            <td><strong>03/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>230702</strong></td>
+                            <td>1028010120</td>
+                            <td>3,000</td>
+                            <td>30/05/2025</td>
+                            <td><strong>16/06/2025</strong></td>
+                            <td><strong>22/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>234701</strong></td>
+                            <td>901772050170</td>
+                            <td>16,000</td>
+                            <td>17/06/2025</td>
+                            <td><strong>07/07/2025</strong></td>
+                            <td><strong>13/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>235201</strong></td>
+                            <td>900014000071</td>
+                            <td>10,000</td>
+                            <td>18/06/2025</td>
+                            <td><strong>27/06/2025</strong></td>
+                            <td><strong>03/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>265501</strong></td>
+                            <td>901774052500</td>
+                            <td>2,200</td>
+                            <td>17/11/2025</td>
+                            <td><strong>22/11/2025</strong></td>
+                            <td><strong>27/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>248101</strong></td>
+                            <td>901344040230</td>
+                            <td>500,500</td>
+                            <td>09/09/2025</td>
+                            <td><strong>22/09/2025</strong></td>
+                            <td><strong>27/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>250601</strong></td>
+                            <td>901774052500</td>
+                            <td>8,800</td>
+                            <td>17/09/2025</td>
+                            <td><strong>21/11/2025</strong></td>
+                            <td><strong>26/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>234401</strong></td>
+                            <td>901744010020</td>
+                            <td>15,400</td>
+                            <td>17/06/2025</td>
+                            <td><strong>05/08/2025</strong></td>
+                            <td><strong>10/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>260101</strong></td>
+                            <td>901774062680</td>
+                            <td>22,000</td>
+                            <td>20/10/2025</td>
+                            <td><strong>21/11/2025</strong></td>
+                            <td><strong>25/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>244802</strong></td>
+                            <td>901743020317</td>
+                            <td>25,000</td>
+                            <td>18/08/2025</td>
+                            <td><strong>20/09/2025</strong></td>
+                            <td><strong>24/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>245401</strong></td>
+                            <td>901823030170</td>
+                            <td>40,068</td>
+                            <td>21/08/2025</td>
+                            <td><strong>03/10/2025</strong></td>
+                            <td><strong>07/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>247601</strong></td>
+                            <td>901823070070</td>
+                            <td>5,040</td>
+                            <td>05/09/2025</td>
+                            <td><strong>01/10/2025</strong></td>
+                            <td><strong>05/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>241901</strong></td>
+                            <td>901701060121</td>
+                            <td>10,044</td>
+                            <td>07/08/2025</td>
+                            <td><strong>08/09/2025</strong></td>
+                            <td><strong>12/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>240302</strong></td>
+                            <td>901743020317</td>
+                            <td>330</td>
+                            <td>21/07/2025</td>
+                            <td><strong>31/07/2025</strong></td>
+                            <td><strong>04/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>240901</strong></td>
+                            <td>901365020171</td>
+                            <td>10,080</td>
+                            <td>28/07/2025</td>
+                            <td><strong>14/08/2025</strong></td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>241701</strong></td>
+                            <td>901344050010</td>
+                            <td>330,000</td>
+                            <td>06/08/2025</td>
+                            <td><strong>20/08/2025</strong></td>
+                            <td><strong>24/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>228701</strong></td>
+                            <td>901774040230</td>
+                            <td>44,000</td>
+                            <td>20/05/2025</td>
+                            <td><strong>27/06/2025</strong></td>
+                            <td><strong>01/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>228501</strong></td>
+                            <td>901811020071</td>
+                            <td>10,260</td>
+                            <td>20/05/2025</td>
+                            <td><strong>29/05/2025</strong></td>
+                            <td><strong>01/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">3</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>240301</strong></td>
+                            <td>1743010317</td>
+                            <td>330</td>
+                            <td>21/07/2025</td>
+                            <td><strong>31/07/2025</strong></td>
+                            <td><strong>03/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">3</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>244801</strong></td>
+                            <td>1743010317</td>
+                            <td>25,000</td>
+                            <td>18/08/2025</td>
+                            <td><strong>20/09/2025</strong></td>
+                            <td><strong>23/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">3</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>264001</strong></td>
+                            <td>901799020071</td>
+                            <td>20,000</td>
+                            <td>11/11/2025</td>
+                            <td><strong>17/11/2025</strong></td>
+                            <td><strong>19/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>237501</strong></td>
+                            <td>901808020060</td>
+                            <td>100,500</td>
+                            <td>14/07/2025</td>
+                            <td><strong>17/11/2025</strong></td>
+                            <td><strong>19/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>264201</strong></td>
+                            <td>900029000060</td>
+                            <td>20,000</td>
+                            <td>11/11/2025</td>
+                            <td><strong>17/11/2025</strong></td>
+                            <td><strong>19/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>267301</strong></td>
+                            <td>901823020120</td>
+                            <td>10,584</td>
+                            <td>24/11/2025</td>
+                            <td><strong>15/12/2025</strong></td>
+                            <td><strong>17/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>243401</strong></td>
+                            <td>901701060121</td>
+                            <td>55,800</td>
+                            <td>14/08/2025</td>
+                            <td><strong>08/10/2025</strong></td>
+                            <td><strong>10/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>242401</strong></td>
+                            <td>901799020071</td>
+                            <td>20,000</td>
+                            <td>11/08/2025</td>
+                            <td><strong>18/08/2025</strong></td>
+                            <td><strong>20/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>268101</strong></td>
+                            <td>901811030071</td>
+                            <td>10,260</td>
+                            <td>25/11/2025</td>
+                            <td><strong>03/12/2025</strong></td>
+                            <td><strong>05/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>244401</strong></td>
+                            <td>901325050170</td>
+                            <td>10,000</td>
+                            <td>14/08/2025</td>
+                            <td><strong>13/10/2025</strong></td>
+                            <td><strong>14/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">1</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>261201</strong></td>
+                            <td>901344040230</td>
+                            <td>660,000</td>
+                            <td>21/10/2025</td>
+                            <td><strong>03/11/2025</strong></td>
+                            <td><strong>04/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">1</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>254401</strong></td>
+                            <td>901344040230</td>
+                            <td>440,000</td>
+                            <td>23/09/2025</td>
+                            <td><strong>06/10/2025</strong></td>
+                            <td><strong>07/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">1</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>263901</strong></td>
+                            <td>901122000230</td>
+                            <td>20,000</td>
+                            <td>11/11/2025</td>
+                            <td><strong>17/11/2025</strong></td>
+                            <td><strong>18/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">1</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>259801</strong></td>
+                            <td>901774040230</td>
+                            <td>101,200</td>
+                            <td>17/10/2025</td>
+                            <td><strong>21/11/2025</strong></td>
+                            <td><strong>22/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ff4d4d;">1</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ff4d4d; color: #fff;">
+                                    🔴 RIESGO ALTO (Atraso)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>249502</strong></td>
+                            <td>917650060127</td>
+                            <td>11,400</td>
+                            <td>16/09/2025</td>
+                            <td><strong>01/10/2025</strong></td>
+                            <td><strong>01/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">0</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>249101</strong></td>
+                            <td>901799020071</td>
+                            <td>20,000</td>
+                            <td>16/09/2025</td>
+                            <td><strong>30/09/2025</strong></td>
+                            <td><strong>30/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">0</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>249501</strong></td>
+                            <td>1779041197</td>
+                            <td>11,400</td>
+                            <td>16/09/2025</td>
+                            <td><strong>01/10/2025</strong></td>
+                            <td><strong>01/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">0</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>256701</strong></td>
+                            <td>901269040120</td>
+                            <td>5,184</td>
+                            <td>30/09/2025</td>
+                            <td><strong>15/10/2025</strong></td>
+                            <td><strong>15/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">0</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>256601</strong></td>
+                            <td>901270040120</td>
+                            <td>5,184</td>
+                            <td>30/09/2025</td>
+                            <td><strong>15/10/2025</strong></td>
+                            <td><strong>15/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">0</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229901</strong></td>
+                            <td>901799020071</td>
+                            <td>20,000</td>
+                            <td>26/05/2025</td>
+                            <td><strong>09/06/2025</strong></td>
+                            <td><strong>09/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">0</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>245001</strong></td>
+                            <td>901344040230</td>
+                            <td>990,000</td>
+                            <td>20/08/2025</td>
+                            <td><strong>10/09/2025</strong></td>
+                            <td><strong>10/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">0</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>239601</strong></td>
+                            <td>901772050170</td>
+                            <td>22,400</td>
+                            <td>18/07/2025</td>
+                            <td><strong>28/08/2025</strong></td>
+                            <td><strong>28/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">0</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>262601</strong></td>
+                            <td>901701060121</td>
+                            <td>70,029</td>
+                            <td>05/11/2025</td>
+                            <td><strong>01/12/2025</strong></td>
+                            <td><strong>01/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">0</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>242001</strong></td>
+                            <td>901701060121</td>
+                            <td>55,800</td>
+                            <td>07/08/2025</td>
+                            <td><strong>30/09/2025</strong></td>
+                            <td><strong>29/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-1</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>264801</strong></td>
+                            <td>901344040230</td>
+                            <td>990,000</td>
+                            <td>13/11/2025</td>
+                            <td><strong>01/12/2025</strong></td>
+                            <td><strong>30/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-1</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>231201</strong></td>
+                            <td>901811030071</td>
+                            <td>10,260</td>
+                            <td>05/06/2025</td>
+                            <td><strong>19/06/2025</strong></td>
+                            <td><strong>18/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-1</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>258001</strong></td>
+                            <td>900220030121</td>
+                            <td>10,584</td>
+                            <td>08/10/2025</td>
+                            <td><strong>03/11/2025</strong></td>
+                            <td><strong>02/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-1</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>240501</strong></td>
+                            <td>901344050010</td>
+                            <td>440,000</td>
+                            <td>21/07/2025</td>
+                            <td><strong>08/08/2025</strong></td>
+                            <td><strong>06/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>242101</strong></td>
+                            <td>901773000020</td>
+                            <td>100,350</td>
+                            <td>11/08/2025</td>
+                            <td><strong>21/08/2025</strong></td>
+                            <td><strong>19/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>243801</strong></td>
+                            <td>901701060121</td>
+                            <td>15,345</td>
+                            <td>14/08/2025</td>
+                            <td><strong>03/11/2025</strong></td>
+                            <td><strong>01/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-2</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>243501</strong></td>
+                            <td>901701060121</td>
+                            <td>55,800</td>
+                            <td>14/08/2025</td>
+                            <td><strong>14/10/2025</strong></td>
+                            <td><strong>11/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-3</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>241401</strong></td>
+                            <td>901774040230</td>
+                            <td>22,000</td>
+                            <td>05/08/2025</td>
+                            <td><strong>15/09/2025</strong></td>
+                            <td><strong>12/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-3</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>242901</strong></td>
+                            <td>901702050121</td>
+                            <td>14,490</td>
+                            <td>14/08/2025</td>
+                            <td><strong>06/10/2025</strong></td>
+                            <td><strong>03/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #ffcc00;">-3</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #ffcc00; color: #000;">
+                                    🟡 PREVENTIVO (Al límite)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>230603</strong></td>
+                            <td>500003020128</td>
+                            <td>15,000</td>
+                            <td>30/05/2025</td>
+                            <td><strong>16/06/2025</strong></td>
+                            <td><strong>12/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>236301</strong></td>
+                            <td>900029000060</td>
+                            <td>20,000</td>
+                            <td>02/07/2025</td>
+                            <td><strong>18/07/2025</strong></td>
+                            <td><strong>14/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>248301</strong></td>
+                            <td>901702050121</td>
+                            <td>15,750</td>
+                            <td>10/09/2025</td>
+                            <td><strong>20/10/2025</strong></td>
+                            <td><strong>16/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>261902</strong></td>
+                            <td>906216030667</td>
+                            <td>25,000</td>
+                            <td>05/11/2025</td>
+                            <td><strong>05/12/2025</strong></td>
+                            <td><strong>01/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>244101</strong></td>
+                            <td>901774052500</td>
+                            <td>15,400</td>
+                            <td>14/08/2025</td>
+                            <td><strong>24/09/2025</strong></td>
+                            <td><strong>20/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-4</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>245501</strong></td>
+                            <td>900220040121</td>
+                            <td>40,068</td>
+                            <td>21/08/2025</td>
+                            <td><strong>03/10/2025</strong></td>
+                            <td><strong>28/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>246901</strong></td>
+                            <td>901774040230</td>
+                            <td>83,600</td>
+                            <td>05/09/2025</td>
+                            <td><strong>17/10/2025</strong></td>
+                            <td><strong>12/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>240401</strong></td>
+                            <td>901344040230</td>
+                            <td>440,000</td>
+                            <td>21/07/2025</td>
+                            <td><strong>08/08/2025</strong></td>
+                            <td><strong>03/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>241001</strong></td>
+                            <td>901822010121</td>
+                            <td>10,080</td>
+                            <td>28/07/2025</td>
+                            <td><strong>01/09/2025</strong></td>
+                            <td><strong>27/08/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>263001</strong></td>
+                            <td>901701060121</td>
+                            <td>20,088</td>
+                            <td>06/11/2025</td>
+                            <td><strong>08/12/2025</strong></td>
+                            <td><strong>03/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229201</strong></td>
+                            <td>1833010128</td>
+                            <td>78,000</td>
+                            <td>22/05/2025</td>
+                            <td><strong>15/07/2025</strong></td>
+                            <td><strong>10/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>230101</strong></td>
+                            <td>900029000060</td>
+                            <td>20,000</td>
+                            <td>26/05/2025</td>
+                            <td><strong>09/06/2025</strong></td>
+                            <td><strong>04/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>245601</strong></td>
+                            <td>900220040121</td>
+                            <td>40,068</td>
+                            <td>21/08/2025</td>
+                            <td><strong>03/10/2025</strong></td>
+                            <td><strong>28/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>261901</strong></td>
+                            <td>1743020667</td>
+                            <td>25,000</td>
+                            <td>05/11/2025</td>
+                            <td><strong>05/12/2025</strong></td>
+                            <td><strong>30/11/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>245101</strong></td>
+                            <td>901344050010</td>
+                            <td>660,000</td>
+                            <td>20/08/2025</td>
+                            <td><strong>12/09/2025</strong></td>
+                            <td><strong>07/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>232001</strong></td>
+                            <td>901774040230</td>
+                            <td>46,200</td>
+                            <td>11/06/2025</td>
+                            <td><strong>05/08/2025</strong></td>
+                            <td><strong>31/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>231001</strong></td>
+                            <td>901122000230</td>
+                            <td>20,000</td>
+                            <td>05/06/2025</td>
+                            <td><strong>19/06/2025</strong></td>
+                            <td><strong>14/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-5</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>245301</strong></td>
+                            <td>901823040140</td>
+                            <td>40,068</td>
+                            <td>21/08/2025</td>
+                            <td><strong>03/10/2025</strong></td>
+                            <td><strong>27/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>230602</strong></td>
+                            <td>1028010170</td>
+                            <td>15,000</td>
+                            <td>30/05/2025</td>
+                            <td><strong>16/06/2025</strong></td>
+                            <td><strong>10/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>230001</strong></td>
+                            <td>901048020070</td>
+                            <td>20,400</td>
+                            <td>26/05/2025</td>
+                            <td><strong>09/06/2025</strong></td>
+                            <td><strong>03/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>262101</strong></td>
+                            <td>901701060121</td>
+                            <td>35,154</td>
+                            <td>05/11/2025</td>
+                            <td><strong>08/12/2025</strong></td>
+                            <td><strong>02/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>265001</strong></td>
+                            <td>901344050010</td>
+                            <td>660,000</td>
+                            <td>13/11/2025</td>
+                            <td><strong>09/12/2025</strong></td>
+                            <td><strong>03/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-6</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>264701</strong></td>
+                            <td>901774030170</td>
+                            <td>28,600</td>
+                            <td>13/11/2025</td>
+                            <td><strong>15/12/2025</strong></td>
+                            <td><strong>08/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-7</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>238901</strong></td>
+                            <td>901048020070</td>
+                            <td>20,400</td>
+                            <td>15/07/2025</td>
+                            <td><strong>30/07/2025</strong></td>
+                            <td><strong>23/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-7</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>230601</strong></td>
+                            <td>1027000170</td>
+                            <td>15,000</td>
+                            <td>30/05/2025</td>
+                            <td><strong>16/06/2025</strong></td>
+                            <td><strong>09/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-7</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>236101</strong></td>
+                            <td>901799020071</td>
+                            <td>20,000</td>
+                            <td>02/07/2025</td>
+                            <td><strong>18/07/2025</strong></td>
+                            <td><strong>11/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-7</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>236001</strong></td>
+                            <td>901122000230</td>
+                            <td>20,000</td>
+                            <td>02/07/2025</td>
+                            <td><strong>18/07/2025</strong></td>
+                            <td><strong>11/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-7</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>229801</strong></td>
+                            <td>901122000230</td>
+                            <td>20,000</td>
+                            <td>26/05/2025</td>
+                            <td><strong>09/06/2025</strong></td>
+                            <td><strong>02/06/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-7</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>240701</strong></td>
+                            <td>1743010317</td>
+                            <td>30,000</td>
+                            <td>22/07/2025</td>
+                            <td><strong>11/09/2025</strong></td>
+                            <td><strong>03/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-8</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>239001</strong></td>
+                            <td>901122000230</td>
+                            <td>20,000</td>
+                            <td>15/07/2025</td>
+                            <td><strong>30/07/2025</strong></td>
+                            <td><strong>22/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-8</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>247201</strong></td>
+                            <td>901773000020</td>
+                            <td>59,850</td>
+                            <td>05/09/2025</td>
+                            <td><strong>11/10/2025</strong></td>
+                            <td><strong>02/10/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-9</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>236201</strong></td>
+                            <td>901048020070</td>
+                            <td>20,400</td>
+                            <td>02/07/2025</td>
+                            <td><strong>18/07/2025</strong></td>
+                            <td><strong>09/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-9</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>264901</strong></td>
+                            <td>901344040230</td>
+                            <td>990,000</td>
+                            <td>13/11/2025</td>
+                            <td><strong>12/12/2025</strong></td>
+                            <td><strong>02/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-10</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>267701</strong></td>
+                            <td>901823050170</td>
+                            <td>300</td>
+                            <td>24/11/2025</td>
+                            <td><strong>15/12/2025</strong></td>
+                            <td><strong>05/12/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-10</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>248401</strong></td>
+                            <td>901836040121</td>
+                            <td>200</td>
+                            <td>12/09/2025</td>
+                            <td><strong>29/09/2025</strong></td>
+                            <td><strong>18/09/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-11</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>234601</strong></td>
+                            <td>901774062680</td>
+                            <td>55,000</td>
+                            <td>17/06/2025</td>
+                            <td><strong>05/08/2025</strong></td>
+                            <td><strong>25/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-11</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td><strong>236801</strong></td>
+                            <td>900029000060</td>
+                            <td>20,000</td>
+                            <td>11/07/2025</td>
+                            <td><strong>30/07/2025</strong></td>
+                            <td><strong>19/07/2025</strong></td>
+                            <td style="font-weight: bold; color: #33cc33;">-11</td>
+                            <td>
+                                <span class="badge badge-custom" style="background-color: #33cc33; color: #fff;">
+                                    🟢 SEGURO (A tiempo)
+                                </span>
+                            </td>
+                        </tr>
+    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
